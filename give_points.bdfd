@@ -1,0 +1,18 @@
+$nomention
+
+$onlyIf[$mentioned[1;no]!=;❌ 使用方法：!給積分 @使用者 數量]
+$let[target;$mentioned[1;no]]
+
+$let[amount;$message[2]]
+$onlyIf[$get[amount]!=;❌ 請在 @使用者 後面輸入數字！例：!給積分 @xxx 10]
+$onlyIf[$isNumber[$get[amount]]==true;❌ 數量必須是數字（不可有逗號或其他字元）]
+$onlyIf[$get[amount]>0;❌ 數量必須大於 0]
+
+$let[current;$getUserVar[point;$get[target]]]
+$setUserVar[point;$sum[$get[current];$get[amount]];$get[target]]
+
+$title[👑 積分發放成功]
+$description[已成功給予 <@$get[target]> **$get[amount] 積分** ✅
+目前積分：**$getUserVar[point;$get[target]]**]
+$color[#4caf50]
+$footer[由 $username[$authorID] 操作 • $date]
